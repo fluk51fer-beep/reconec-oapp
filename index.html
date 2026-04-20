@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Reconexão - Aconselhamento Cristão para Casais</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #0F0A1A 0%, #1A1128 100%);
+            color: #F1EAFF;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: rgba(15, 10, 26, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #2D2045;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .logo span {
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .streak {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 30px;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .welcome h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #C4B5FD, #F1EAFF);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .welcome p {
+            color: #9B8CB5;
+            font-size: 1.1rem;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            background: #1A1128;
+            padding: 12px;
+            border-radius: 20px;
+            border: 1px solid #2D2045;
+        }
+
+        .nav-tab {
+            padding: 10px 18px;
+            border: none;
+            background: transparent;
+            color: #9B8CB5;
+            cursor: pointer;
+            border-radius: 12px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .nav-tab:hover {
+            background: rgba(139, 92, 246, 0.1);
+            color: #F1EAFF;
+            transform: translateY(-2px);
+        }
+
+        .nav-tab.active {
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+            color: white;
+            box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .card {
+            background: rgba(26, 17, 40, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid #2D2045;
+            border-radius: 20px;
+            padding: 24px;
+            margin-bottom: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            border-color: #8B5CF6;
+        }
+
+        .card h2 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            color: #C4B5FD;
+        }
+
+        .card p {
+            color: #9B8CB5;
+            margin-bottom: 12px;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+            margin: 8px 4px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: rgba(139, 92, 246, 0.15);
+            color: #F1EAFF;
+            border: 1px solid #2D2045;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(139, 92, 246, 0.3);
+            border-color: #8B5CF6;
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: #EF4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-danger:hover {
+            background: #EF4444;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: rgba(139, 92, 246, 0.08);
+            border-radius: 12px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .task-item:hover {
+            background: rgba(139, 92, 246, 0.15);
+            border-color: #8B5CF6;
+            transform: translateX(5px);
+        }
+
+        .task-checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid #8B5CF6;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .task-item.completed .task-checkbox {
+            background: #8B5CF6;
+            color: white;
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: #9B8CB5;
+        }
+
+        .mood-selector {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .mood-btn {
+            width: 55px;
+            height: 55px;
+            border: 2px solid #2D2045;
+            background: rgba(26, 17, 40, 0.8);
+            border-radius: 15px;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mood-btn:hover {
+            border-color: #8B5CF6;
+            background: rgba(139, 92, 246, 0.2);
+            transform: scale(1.1);
+        }
+
+        .mood-btn.selected {
+            border-color: #8B5CF6;
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.5);
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 12px;
+            background: rgba(139, 92, 246, 0.08);
+            border: 1px solid #2D2045;
+            border-radius: 12px;
+            color: #F1EAFF;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #8B5CF6;
+            background: rgba(139, 92, 246, 0.12);
+        }
+
+        textarea::placeholder {
+            color: #6B5B8C;
+        }
+
+        .calendar-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-nav button {
+            background: rgba(139, 92, 246, 0.15);
+            border: 1px solid #2D2045;
+            color: #F1EAFF;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.2s;
+        }
+
+        .calendar-nav button:hover {
+            background: rgba(139, 92, 246, 0.3);
+            transform: scale(1.05);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .calendar-weekday {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #8B5CF6;
+            font-weight: 600;
+            padding: 8px;
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(139, 92, 246, 0.08);
+            border: 1px solid #2D2045;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .calendar-day:hover {
+            background: rgba(139, 92, 246, 0.2);
+            transform: scale(1.05);
+            border-color: #8B5CF6;
+        }
+
+        .calendar-day.today {
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+            color: white;
+            border-color: #8B5CF6;
+            box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+        }
+
+        .calendar-day.has-entry {
+            position: relative;
+        }
+
+        .calendar-day.has-entry::after {
+            content: "✧";
+            position: absolute;
+            bottom: 2px;
+            font-size: 10px;
+            color: #EC4899;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .tip-card {
+            background: rgba(26, 17, 40, 0.6);
+            border: 1px solid #2D2045;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            border-color: #8B5CF6;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .tip-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .tip-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #C4B5FD;
+        }
+
+        .tip-card p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: rgba(26, 17, 40, 0.8);
+            border: 1px solid #2D2045;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: #8B5CF6;
+        }
+
+        .stat-card .icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .value {
+            font-size: 2rem;
+            color: #8B5CF6;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-card .label {
+            font-size: 0.8rem;
+            color: #9B8CB5;
+            text-transform: uppercase;
+        }
+
+        .progress-bar {
+            background: rgba(139, 92, 246, 0.15);
+            border-radius: 10px;
+            height: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .progress-bar .fill {
+            background: linear-gradient(135deg, #8B5CF6, #EC4899);
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #9B8CB5;
+            border-top: 1px solid #2D2045;
+            margin-top: 30px;
+        }
+
+        .entry-item {
+            background: rgba(139, 92, 246, 0.08);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 12px;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .entry-item:hover {
+            border-color: #8B5CF6;
+            transform: translateX(5px);
+        }
+
+        .entry-item .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            background: none;
+            border: none;
+            padding: 0;
+            position: static;
+        }
+
+        .entry-item .mood {
+            font-size: 1.5rem;
+        }
+
+        .entry-item .date {
+            font-size: 0.8rem;
+            color: #9B8CB5;
+        }
+
+        .entry-item .text {
+            color: #F1EAFF;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1A1128;
+            border: 1px solid #10B981;
+            border-radius: 12px;
+            padding: 16px 24px;
+            color: #F1EAFF;
+            display: none;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .toast.show {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .nav-tab {
+                padding: 8px 12px;
+                font-size: 0.85rem;
+            }
+            
+            .card {
+                padding: 18px;
+            }
+            
+            .welcome h1 {
+                font-size: 1.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="logo">
+        💑 <span>Reconexão</span>
+    </div>
+    <div class="streak" id="streak-counter">
+        🔥 Carregando...
+    </div>
+</header>
+
+<div class="container">
+    <div class="welcome">
+        <h1>Bem-vindos à Reconexão</h1>
+        <p>Fortaleçam seu casamento com a graça de Deus 🙏</p>
+    </div>
+
+    <div class="nav-tabs">
+        <button class="nav-tab active" data-tab="hoje">📖 Hoje</button>
+        <button class="nav-tab" data-tab="calendario">📅 Calendário</button>
+        <button class="nav-tab" data-tab="diario">📝 Diário</button>
+        <button class="nav-tab" data-tab="dicas">💡 Dicas</button>
+        <button class="nav-tab" data-tab="progresso">📊 Progresso</button>
+    </div>
+
+    <!-- ABA HOJE -->
+    <div id="tab-hoje" class="tab-content active">
+        <div class="card">
+            <h3>💬 Mensagem do Dia</h3>
+            <p>"O amor não é apenas um sentimento, é uma decisão diária."</p>
+            <p>Na crise, o amor é testado. Mas é justamente quando mais duvidamos que precisamos escolher amar. Amar não é esperar pelo sentimento perfeito; é agir com propósito.</p>
+        </div>
+
+        <div class="card">
+            <h3>📖 Devoção</h3>
+            <p style="color: #C4B5FD; font-style: italic; font-size: 1.1rem;">"Acima de tudo, porém, revistam-se de amor, que é o vínculo perfeito."</p>
+            <p style="color: #9B8CB5; font-size: 0.9rem; margin-top: 5px;">Colossenses 3:14</p>
+            <p>Deus nos amou primeiro, não porque merecemos, mas porque escolheu. Nosso amor no casamento é um reflexo do amor de Cristo. Quando escolhemos amar mesmo na dificuldade, estamos praticando a fé.</p>
+        </div>
+
+        <div class="card">
+            <h3>✅ Plano de Ação</h3>
+            <div class="task-item" data-task-id="0">
+                <div class="task-checkbox"></div>
+                <div class="task-text">Reflexão: Que ato de amor vocês podem fazer hoje?</div>
+            </div>
+            <div class="task-item" data-task-id="1">
+                <div class="task-checkbox"></div>
+                <div class="task-text">Oração: Senhor, fortalece nosso compromisso.</div>
+            </div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(236, 72, 153, 0.15));">
+            <h3>💜 Apoie este ministério</h3>
+            <p>Este conteúdo é gratuito para abençoar casais. Sua contribuição ajuda a manter este projeto.</p>
+            <button class="btn" onclick="abrirLink('https://pag.ae/81Hs9UES3')">❤️ Contribuir agora</button>
+        </div>
+
+        <div class="card" style="background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.3);">
+            <h3>🆘 Precisa de ajuda?</h3>
+            <p>Se a crise estiver intensa, busque apoio. Vocês não estão sozinhos.</p>
+            <button class="btn btn-danger" onclick="ligarCVV()">📞 CVV: 188</button>
+            <button class="btn btn-danger" onclick="buscarTerapeuta()">🏥 Terapeuta</button>
+        </div>
+    </div>
+
+    <!-- ABA CALENDÁRIO -->
+    <div id="tab-calendario" class="tab-content">
+        <div class="card">
+            <div class="calendar-nav">
+                <button onclick="mesAnterior()">◀</button>
+                <h3 id="mes-ano" style="margin: 0; flex: 1; text-align: center;"></h3>
+                <button onclick="proximoMes()">▶</button>
+            </div>
+            <div class="calendar-grid" id="calendario"></div>
+        </div>
+    </div>
+
+    <!-- ABA DIÁRIO -->
+    <div id="tab-diario" class="tab-content">
+        <div class="card">
+            <h3>📝 Diário de Oração</h3>
+            <p style="font-size: 0.9rem;">Registrem suas orações e gratidões.</p>
+            
+            <p style="font-size: 0.9rem; margin-top: 20px; margin-bottom: 10px;">Como você está se sentindo hoje?</p>
+            <div class="mood-selector">
+                <button class="mood-btn" data-mood="😢">😢</button>
+                <button class="mood-btn" data-mood="😔">😔</button>
+                <button class="mood-btn" data-mood="😐">😐</button>
+                <button class="mood-btn" data-mood="🙂">🙂</button>
+                <button class="mood-btn" data-mood="😊">😊</button>
+                <button class="mood-btn" data-mood="🙏">🙏</button>
+            </div>
+
+            <textarea id="texto-oracao" placeholder="Senhor, hoje queremos Te agradecer por..."></textarea>
+
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-secondary" onclick="limparDiario()">🗑️ Limpar</button>
+                <button class="btn" onclick="salvarOracao()">💾 Salvar Oração</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📚 Orações Salvas</h3>
+            <div id="lista-oracoes" style="margin-top: 16px;"></div>
+        </div>
+    </div>
+
+    <!-- ABA DICAS -->
+    <div id="tab-dicas" class="tab-content">
+        <div class="tips-grid">
+            <div class="tip-card">
+                <div class="icon">🗣️</div>
+                <h4>Comunicação com Graça</h4>
+                <p>"A resposta branda desvia o furor." Falem com amor, ouçam com o coração.</p>
+            </div>
+            <div class="tip-card">
+                <div class="icon">🙏</div>
+                <h4>Orem Juntos</h4>
+                <p>Reservem 5 minutos diários para orar juntos. A oração une corações.</p>
+            </div>
+            <div class="tip-card">
+                <div class="icon">💕</div>
+                <h4>Perdão Diário</h4>
+                <p>"Suportem-se e perdoem-se mutuamente." Perdoem rápido, amem mais.</p>
+            </div>
+            <div class="tip-card">
+                <div class="icon">🤝</div>
+                <h4>União em Cristo</h4>
+                <p>"O cordão de três dobras não se rebenta." Cristo no centro fortalece.</p>
+            </div>
+            <div class="tip-card">
+                <div class="icon">📖</div>
+                <h4>Leitura Conjunta</h4>
+                <p>Leiam um versículo juntos ao acordar. A Palavra é lâmpada para os pés.</p>
+            </div>
+            <div class="tip-card">
+                <div class="icon">💝</div>
+                <h4>Gratidão em Ação</h4>
+                <p>"Em tudo dai graças." Agradecer transforma a perspectiva.</p>
+            </div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(236, 72, 153, 0.15));">
+            <h3>🌟 Gostou do Reconexão?</h3>
+            <p>Se este app está abençoando seu casamento, considere apoiar.</p>
+            <button class="btn" onclick="abrirLink('https://pag.ae/81Hs9UES3')">✨ Contribuir</button>
+        </div>
+    </div>
+
+    <!-- ABA PROGRESSO -->
+    <div id="tab-progresso" class="tab-content">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon">🔥</div>
+                <div class="value" id="streak-dias">0</div>
+                <div class="label">Dias seguidos</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">✅</div>
+                <div class="value" id="tarefas-feitas">0</div>
+                <div class="label">Tarefas feitas</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">📅</div>
+                <div class="value" id="dias-no-plano">0</div>
+                <div class="label">Dias ativo</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">🙏</div>
+                <div class="value" id="humor-atual">😊</div>
+                <div class="label">Último humor</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📈 Seu Progresso</h3>
+            <p style="font-size: 0.9rem; margin-bottom: 10px;">Tarefas Concluídas (2 total)</p>
+            <div class="progress-bar">
+                <div class="fill" id="progresso-tarefas" style="width: 0%"></div>
+            </div>
+            <p style="font-size: 0.9rem; margin-bottom: 10px;">Orações Salvas (meta: 10)</p>
+            <div class="progress-bar">
+                <div class="fill" id="progresso-oracoes" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="card" style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.15), rgba(236, 72, 153, 0.15));">
+            <h3>🚀 Ajude a expandir</h3>
+            <p>Com seu apoio, podemos adicionar: aconselhamento online, grupos de oração para casais, e muito mais.</p>
+            <button class="btn" onclick="abrirLink('https://pag.ae/81Hs9UES3')">🎁 Apoiar</button>
+        </div>
+    </div>
+</div>
+
+<footer class="footer">
+    <p>Feito com ❤️ e fé para casais</p>
+    <p>Reconexão © 2025 • <button onclick="abrirLink('https://pag.ae/81Hs9UES3')" style="background: none; border: none; color: #8B5CF6; cursor: pointer; font-weight: 600; font-size: 1rem;">💜 Apoie</button></p>
+</footer>
+
+<div id="toast" class="toast"></div>
+
+<script>
+    // Estrutura de dados
+    let tarefasCompletas = 0;
+    let humorAtual = '😊';
+    let oracoesSalvas = [];
+    let dataAtual = new Date();
+    let streakDias = 0;
+    let ultimaDataAtividade = null;
+    let totalDiasAtivo = 0;
+
+    // Dias da semana
+    const diasSemana = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
+    const nomesMeses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+
+    // Carregar dados do localStorage
+    function carregarDados() {
+        const savedOracoes = localStorage.getItem('reconexao_oracoes');
+        if (savedOracoes) {
+            oracoesSalvas = JSON.parse(savedOracoes);
+            exibirOracoes();
+        }
+        
+        const savedTarefas = localStorage.getItem('reconexao_tarefas');
+        if (savedTarefas) {
+            tarefasCompletas = parseInt(savedTarefas) || 0;
+        }
+        
+        const savedStreak = localStorage.getItem('reconexao_streak');
+        if (savedStreak) {
+            streakDias = parseInt(savedStreak) || 0;
+        }
+        
+        const savedUltimaData = localStorage.getItem('reconexao_ultima_data');
+        if (savedUltimaData) {
+            ultimaDataAtividade = savedUltimaData;
+        }
+        
+        const savedTotalDias = localStorage.getItem('reconexao_total_dias');
+        if (savedTotalDias) {
+            totalDiasAtivo = parseInt(savedTotalDias) || 0;
+        }
+        
+        const savedHumor = localStorage.getItem('reconexao_ultimo_humor');
+        if (savedHumor) {
+            humorAtual = savedHumor;
+            document.getElementById('humor-atual').textContent = humorAtual;
+        }
+        
+        atualizarProgresso();
+        verificarStreak();
+        carregarTarefasSalvas();
+    }
+
+    // Carregar estado das tarefas
+    function carregarTarefasSalvas() {
+        const tarefas = document.querySelectorAll('.task-item');
+        const savedTasks = localStorage.getItem('reconexao_tasks_status');
+        if (savedTasks) {
+            const tasksStatus = JSON.parse(savedTasks);
+            tarefas.forEach((task, index) => {
+                if (tasksStatus[index]) {
+                    task.classList.add('completed');
+                    const checkbox = task.querySelector('.task-checkbox');
+                    checkbox.textContent = '✓';
+                }
+            });
+        }
+        atualizarContagemTarefas();
+    }
+
+    // Salvar estado das tarefas
+    function salvarTarefas() {
+        const tarefas = document.querySelectorAll('.task-item');
+        const tasksStatus = Array.from(tarefas).map(task => task.classList.contains('completed'));
+        localStorage.setItem('reconexao_tasks_status', JSON.stringify(tasksStatus));
+        localStorage.setItem('reconexao_tarefas', tarefasCompletas.toString());
+    }
+
+    // Atualizar contagem de tarefas
+    function atualizarContagemTarefas() {
+        const tarefas = document.querySelectorAll('.task-item');
+        tarefasCompletas = Array.from(tarefas).filter(task => task.classList.contains('completed')).length;
+        document.getElementById('tarefas-feitas').textContent = tarefasCompletas;
+        const progresso = (tarefasCompletas / tarefas.length) * 100;
+        document.getElementById('progresso-tarefas').style.width = progresso + '%';
+        salvarTarefas();
+    }
+
+    // Verificar streak
+    function verificarStreak() {
+        const hoje = new Date().toDateString();
+        
+        if (ultimaDataAtividade === hoje) {
+            // Já registrou hoje
+        } else if (ultimaDataAtividade) {
+            const ultimaData = new Date(ultimaDataAtividade);
+            const diferencaDias = Math.floor((new Date() - ultimaData) / (1000 * 60 * 60 * 24));
+            
+            if (diferencaDias === 1) {
+                streakDias++;
+                totalDiasAtivo++;
+            } else if (diferencaDias > 1) {
+                streakDias = 1;
+                totalDiasAtivo++;
+            }
+        } else {
+            streakDias = 1;
+            totalDiasAtivo = 1;
+        }
+        
+        ultimaDataAtividade = hoje;
+        localStorage.setItem('reconexao_streak', streakDias);
+        localStorage.setItem('reconexao_ultima_data', ultimaDataAtividade);
+        localStorage.setItem('reconexao_total_dias', totalDiasAtivo);
+        
+        document.getElementById('streak-dias').textContent = streakDias;
+        document.getElementById('dias-no-plano').textContent = totalDiasAtivo;
+        const streakElement = document.getElementById('streak-counter');
+        streakElement.innerHTML = `🔥 ${streakDias} ${streakDias === 1 ? 'dia' : 'dias'}`;
+    }
+
+    // Abrir aba
+    function abrirAba(nome) {
+        const abas = document.querySelectorAll('.tab-content');
+        abas.forEach(aba => aba.classList.remove('active'));
+        
+        document.getElementById('tab-' + nome).classList.add('active');
+        
+        const botoes = document.querySelectorAll('.nav-tab');
+        botoes.forEach(btn => btn.classList.remove('active'));
+        
+        const botaoAtivo = Array.from(botoes).find(btn => btn.getAttribute('data-tab') === nome);
+        if (botaoAtivo) botaoAtivo.classList.add('active');
+
+        if (nome === 'calendario') {
+            gerarCalendario();
+        }
+    }
+
+    // Marcar tarefa
+    function marcarTarefa(elemento) {
+        elemento.classList.toggle('completed');
+        const checkbox = elemento.querySelector('.task-checkbox');
+        
+        if (elemento.classList.contains('completed')) {
+            checkbox.textContent = '✓';
+            mostrarToast('Tarefa concluída! 🎉 Continue assim!');
+        } else {
+            checkbox.textContent = '';
+            mostrarToast('Tarefa desmarcada 💪');
+        }
+        
+        atualizarContagemTarefas();
+        verificarStreak();
+    }
+
+    // Selecionar humor
+    function selecionarHumor(btn, emoji) {
+        document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        humorAtual = emoji;
+        document.getElementById('humor-atual').textContent = emoji;
+        localStorage.setItem('reconexao_ultimo_humor', emoji);
+    }
+
+    // Salvar oração
+    function salvarOracao() {
+        const texto = document.getElementById('texto-oracao').value.trim();
+        
+        if (!texto) {
+            mostrarToast('Escreva algo antes de salvar! 📝');
+            return;
+        }
+
+        const oracao = {
+            id: Date.now(),
+            data: new Date().toLocaleString('pt-BR'),
+            dataISO: new Date().toISOString(),
+            humor: humorAtual,
+            texto: texto
+        };
+
+        oracoesSalvas.unshift(oracao);
+        localStorage.setItem('reconexao_oracoes', JSON.stringify(oracoesSalvas));
+
+        document.getElementById('texto-oracao').value = '';
+        document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+        humorAtual = '😊';
+
+        exibirOracoes();
+        atualizarProgresso();
+        verificarStreak();
+        mostrarToast('Oração salva com sucesso! 🙏');
+    }
+
+    // Limpar diário
+    function limparDiario() {
+        if (confirm('Tem certeza que deseja limpar o texto?')) {
+            document.getElementById('texto-oracao').value = '';
+            document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+            humorAtual = '😊';
+            mostrarToast('Texto limpo! ✨');
+        }
+    }
+
+    // Exibir orações
+    function exibirOracoes() {
+        const lista = document.getElementById('lista-oracoes');
+        
+        if (oracoesSalvas.length === 0) {
+            lista.innerHTML = '<p style="color: #9B8CB5; text-align: center; padding: 20px;">Nenhuma oração salva ainda. Comece a escrever! 📝</p>';
+            return;
+        }
+
+        lista.innerHTML = oracoesSalvas.map((oracao) => `
+            <div class="entry-item">
+                <div class="header">
+                    <span class="mood">${oracao.humor}</span>
+                    <span class="date">${oracao.data}</span>
+                </div>
+                <div class="text">${escapeHtml(oracao.texto)}</div>
+                <button class="btn btn-danger" style="padding: 8px 16px; font-size: 0.9rem;" onclick="deletarOracao(${oracao.id})">🗑️ Deletar</button>
+            </div>
+        `).join('');
+    }
+
+    // Escape HTML
+    function escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    // Deletar oração
+    function deletarOracao(id) {
+        if (confirm('Deseja deletar esta oração?')) {
+            oracoesSalvas = oracoesSalvas.filter(o => o.id !== id);
+            localStorage.setItem('reconexao_oracoes', JSON.stringify(oracoesSalvas));
+            exibirOracoes();
+            atualizarProgresso();
+            mostrarToast('Oração deletada 🗑️');
+        }
+    }
+
+    // Gerar calendário
+    function gerarCalendario() {
+        const ano = dataAtual.getFullYear();
+        const mes = dataAtual.getMonth();
+        
+        document.getElementById('mes-ano').textContent = `${nomesMeses[mes]} ${ano}`;
+        
+        const primeiroDia = new Date(ano, mes, 1).getDay();
+        const diasNoMes = new Date(ano, mes + 1, 0).getDate();
+        
+        let html = '';
+        
+        // Cabeçalho dos dias da semana
+        diasSemana.forEach(dia => {
+            html += `<div class="calendar-weekday">${dia}</div>`;
+        });
+        
+        // Dias vazios
+        for (let i = 0; i < primeiroDia; i++) {
+            html += '<div class="calendar-day" style="opacity: 0.3;"></div>';
+        }
+        
+        // Dias do mês
+        const hoje = new Date();
+        const oracoesPorData = new Map();
+        oracoesSalvas.forEach(oracao => {
+            const dataOracao = new Date(oracao.dataISO).toDateString();
+            oracoesPorData.set(dataOracao, true);
+        });
+        
+        for (let dia = 1; dia <= diasNoMes; dia++) {
+            const data = new Date(ano, mes, dia);
+            const dataString = data.toDateString();
+            const ehHoje = dataString === hoje.toDateString();
+            const temOracao = oracoesPorData.has(dataString);
+            const classeExtra = temOracao ? 'has-entry' : '';
+            
+            html += `<div class="calendar-day ${ehHoje ? 'today' : ''} ${classeExtra}" onclick="mostrarToast('${data.toLocaleDateString('pt-BR')}${temOracao ? ' - Tem oração registrada!' : ''}')">
+                        ${dia}
+                    </div>`;
+        }
+        
+        document.getElementById('calendario').innerHTML = html;
+    }
+
+    // Navegar mês
+    function mesAnterior() {
+        dataAtual.setMonth(dataAtual.getMonth() - 1);
+        gerarCalendario();
+    }
+
+    function proximoMes() {
+        dataAtual.setMonth(dataAtual.getMonth() + 1);
+        gerarCalendario();
+    }
+
+    // Atualizar progresso
+    function atualizarProgresso() {
+        document.getElementById('tarefas-feitas').textContent = tarefasCompletas;
+        const totalTarefas = document.querySelectorAll('.task-item').length;
+        const progressoTarefas = totalTarefas > 0 ? (tarefasCompletas / totalTarefas) * 100 : 0;
+        document.getElementById('progresso-tarefas').style.width = progressoTarefas + '%';
+        
+        const progressoOracoes = Math.min((oracoesSalvas.length / 10) * 100, 100);
+        document.getElementById('progresso-oracoes').style.width = progressoOracoes + '%';
+    }
+
+    // Toast
+    function mostrarToast(mensagem) {
+        const toast = document.getElementById('toast');
+        toast.textContent = mensagem;
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    // Abrir link
+    function abrirLink(url) {
+        window.open(url, '_blank');
+    }
+
+    // Ligar CVV
+    function ligarCVV() {
+        window.location.href = 'tel:188';
+    }
+
+    // Buscar terapeuta
+    function buscarTerapeuta() {
+        alert('Busque um terapeuta de confiança em sua região.\n\nVocê pode consultar:\n• Site do CFP (Conselho Federal de Psicologia)\n• Seu plano de saúde\n• Indicações de amigos e família\n• Psicólogo online (ex: Zenklub, Vittude)');
+    }
+
+    // Event Listeners
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tabName = btn.getAttribute('data-tab');
+            abrirAba(tabName);
+        });
+    });
+
+    document.querySelectorAll('.task-item').forEach(task => {
+        task.addEventListener('click', (e) => {
+            e.stopPropagation();
+            marcarTarefa(task);
+        });
+    });
+
+    document.querySelectorAll('.mood-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const emoji = btn.getAttribute('data-mood');
+            selecionarHumor(btn, emoji);
+        });
+    });
+
+    // Inicializar
+    window.addEventListener('load', () => {
+        carregarDados();
+        gerarCalendario();
+        
+        // Verificar se é um novo dia para resetar tarefas (opcional)
+        const ultimoReset = localStorage.getItem('reconexao_ultimo_reset');
+        const hoje = new Date().toDateString();
+        if (ultimoReset !== hoje) {
+            // Não resetamos tarefas automaticamente, mas registramos
+            localStorage.setItem('reconexao_ultimo_reset', hoje);
+        }
+    });
+</script>
+
+</body>
+</html>
